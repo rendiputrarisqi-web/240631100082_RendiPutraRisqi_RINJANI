@@ -11,12 +11,25 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 $active_group = 'default';
 $query_builder = TRUE;
 
+// Koneksi dipilih otomatis: XAMPP di laptop, atau akun MySQL di hosting.
+$di_localhost = in_array(isset($_SERVER['HTTP_HOST']) ? preg_replace('/:\d+$/', '', $_SERVER['HTTP_HOST']) : 'localhost', array('localhost', '127.0.0.1'), TRUE);
+
+if ($di_localhost)
+{
+	$koneksi = array('localhost', 'root', '', 'db_rinjani');            // XAMPP
+}
+else
+{
+	// ISI dengan data dari panel InfinityFree (menu MySQL Databases)
+	$koneksi = array('ISI_MYSQL_HOSTNAME', 'ISI_MYSQL_USERNAME', 'ISI_MYSQL_PASSWORD', 'ISI_NAMA_DATABASE');
+}
+
 $db['default'] = array(
 	'dsn'      => '',
-	'hostname' => 'localhost',
-	'username' => 'root',
-	'password' => '',
-	'database' => 'db_rinjani',
+	'hostname' => $koneksi[0],
+	'username' => $koneksi[1],
+	'password' => $koneksi[2],
+	'database' => $koneksi[3],
 	'dbdriver' => 'mysqli',
 	'dbprefix' => '',
 	'pconnect' => FALSE,
