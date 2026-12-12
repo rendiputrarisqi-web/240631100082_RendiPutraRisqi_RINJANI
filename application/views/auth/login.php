@@ -52,7 +52,7 @@
 			<div>Mahasiswa: <code>mahasiswa</code> / <code>mahasiswa123</code></div>
 		</div>
 	</div>
-	<p class="login-foot">Pendidikan Informatika · Universitas Trunojoyo Madura</p>
+	<p class="login-foot">Pendidikan Informatika · Universitas Trunodjoyo Madura</p>
 </main>
 
 </body>

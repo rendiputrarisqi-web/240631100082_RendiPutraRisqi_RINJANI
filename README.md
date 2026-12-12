@@ -4,7 +4,7 @@ Aplikasi web untuk mencatat inventaris barang di laboratorium dan ruang jurusan 
 (kode, nama, kategori, lokasi, jumlah, satuan, kondisi, tanggal masuk, keterangan), lengkap dengan
 login admin dan mahasiswa.
 
-Proyek UAS **Pemrograman CMS** — Program Studi Pendidikan Informatika, Universitas Trunojoyo Madura,
+Proyek UAS **Pemrograman CMS** — Program Studi Pendidikan Informatika, Universitas Trunodjoyo Madura,
 Gasal 2026/2027.
 
 | | |

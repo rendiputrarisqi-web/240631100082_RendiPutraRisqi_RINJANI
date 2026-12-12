@@ -51,7 +51,7 @@
 
 		<p class="text-center small mt-3 mb-0">Sudah punya akun? <a href="<?= site_url('login') ?>" class="fw-semibold">Masuk</a></p>
 	</div>
-	<p class="login-foot">Pendidikan Informatika · Universitas Trunojoyo Madura</p>
+	<p class="login-foot">Pendidikan Informatika · Universitas Trunodjoyo Madura</p>
 </main>
 
 </body>

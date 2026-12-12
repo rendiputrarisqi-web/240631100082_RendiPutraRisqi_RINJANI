@@ -22,7 +22,7 @@
 				<h6 class="footer-head">Kontak</h6>
 				<address class="footer-links mb-0">
 					Program Studi Pendidikan Informatika<br>
-					FKIP Universitas Trunojoyo Madura<br>
+					FKIP Universitas Trunodjoyo Madura<br>
 					Jl. Raya Telang, Kamal, Bangkalan,<br>
 					Jawa Timur 69162<br>
 					<a href="mailto:240631100082@student.trunojoyo.ac.id">240631100082@student.trunojoyo.ac.id</a>
