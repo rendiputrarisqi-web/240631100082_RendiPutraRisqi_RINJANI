@@ -21,7 +21,7 @@
 	<div class="login-card">
 		<img class="login-logo" src="<?= base_url('assets/img/logo-navy.png') ?>" alt="RINJANI">
 		<h1 class="login-title">Masuk ke RINJANI</h1>
-		<p class="login-sub">Ruang Inventaris Jurusan dan Instalasi Laboratorium</p>
+		<p class="login-sub satu-baris">Ruang Inventaris Jurusan dan Instalasi Laboratorium</p>
 
 		<?php if ($this->session->flashdata('gagal')): ?>
 			<div class="alert alert-danger py-2 small" role="alert"><?= html_escape($this->session->flashdata('gagal')) ?></div>

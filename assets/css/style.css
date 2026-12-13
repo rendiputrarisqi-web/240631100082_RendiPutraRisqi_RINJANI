@@ -431,12 +431,15 @@ address.footer-links { font-size: .9rem; color: rgba(255,255,255,.7); line-heigh
 }
 .login-wrap { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px 16px; }
 .login-card {
-	width: 100%; max-width: 400px; background: #fff; border-radius: var(--rj-radius);
+	width: 100%; max-width: 432px; background: #fff; border-radius: var(--rj-radius);
 	padding: 2rem 1.8rem; box-shadow: 0 20px 50px -20px rgba(0, 0, 0, .5);
 }
 .login-logo { height: 56px; width: auto; display: block; margin: 0 auto 1rem; }
 .login-title { font-size: 1.35rem; font-weight: 700; text-align: center; margin-bottom: .2rem; }
 .login-sub { font-size: .85rem; color: var(--rj-muted); text-align: center; margin-bottom: 1.4rem; }
+/* kepanjangan RINJANI di halaman login dibuat satu baris; di HP yang sempit boleh turun baris */
+.login-sub.satu-baris { white-space: nowrap; }
+@media (max-width: 480px) { .login-sub.satu-baris { white-space: normal; } }
 .login-demo {
 	margin-top: 1.4rem; padding: .8rem 1rem; border-radius: 12px;
 	background: var(--rj-green-soft); font-size: .82rem; color: var(--rj-ink);
