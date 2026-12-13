@@ -482,3 +482,11 @@ address.footer-links { font-size: .9rem; color: rgba(255,255,255,.7); line-heigh
 .pw-toggle svg { width: 22px; height: 22px; }
 .pw-toggle .ikon-tutup, .pw-toggle.is-shown .ikon-lihat { display: none; }
 .pw-toggle.is-shown .ikon-tutup { display: inline; }
+
+/* Ikon di kiri kolom isian login / buat akun */
+.in-wrap { position: relative; }
+.in-wrap .form-control { padding-left: 2.9rem; }
+.in-ikon {
+	position: absolute; left: 1rem; top: 50%; transform: translateY(-50%);
+	color: var(--rj-green); line-height: 0; pointer-events: none;
+}
