@@ -469,7 +469,18 @@ address.footer-links { font-size: .9rem; color: rgba(255,255,255,.7); line-heigh
 	/* rata kanan-kiri di layar sempit membuat jarak kata renggang, jadi pakai rata tengah */
 	.lead-body { text-align: center; text-align-last: center; }
 	.site-footer { padding: 44px 0 24px; }
-	.site-footer .col-5, .site-footer .col-7 { width: 100%; }
+	/* Navigasi dan Kontak tetap sejajar kiri-kanan seperti di laptop; huruf menyesuaikan lebar layar */
+	.site-footer .row { --bs-gutter-x: 1rem; }
+	.site-footer .col-5 { flex: 0 0 auto; width: auto; }
+	.site-footer .col-7 { flex: 1 1 0; width: auto; min-width: 0; }
+	.site-footer .col-5 .footer-links li,
+	.site-footer address.footer-links {
+		font-size: min(.9rem, calc((100vw - 40px) / 27.9)); white-space: nowrap;
+	}
+	.site-footer .col-5 .footer-links li { margin-bottom: 0; line-height: 1.75; }
+	.site-footer .small.footer-text > div {
+		font-size: min(.79rem, calc((100vw - 26px) / 27.3)); white-space: nowrap;
+	}
 }
 
 /* Teks hero di layar sempit: susunan sama dengan laptop, baris RINJANI tetap satu baris, jarak baris rapat */
