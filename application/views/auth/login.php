@@ -38,8 +38,11 @@
 			</div>
 			<div class="mb-4">
 				<label for="password" class="form-label">Password</label>
-				<input type="password" class="form-control<?= form_error('password') ? ' is-invalid' : '' ?>" id="password" name="password"
-				       autocomplete="current-password">
+				<div class="pw-wrap">
+					<input type="password" class="form-control<?= form_error('password') ? ' is-invalid' : '' ?>" id="password" name="password"
+					       autocomplete="current-password">
+					<button type="button" class="pw-toggle" data-target="password" aria-label="Tampilkan password" title="Tampilkan password"><svg class="ikon-lihat" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="ikon-tutup" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 19c-7 0-11-7-11-7a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 7 11 7a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button>
+				</div>
 				<?= form_error('password') ?>
 			</div>
 			<button type="submit" class="btn btn-rj w-100 rounded-pill py-2">Masuk</button>
@@ -56,5 +59,19 @@
 	<p class="login-foot">Pendidikan Informatika · Universitas Trunodjoyo Madura</p>
 </main>
 
+<script>
+// Tombol mata: ganti tipe input password <-> text supaya isian bisa dilihat
+document.querySelectorAll('.pw-toggle').forEach(function (btn) {
+	btn.addEventListener('click', function () {
+		var input = document.getElementById(btn.dataset.target);
+		var lihat = input.type === 'password';
+		input.type = lihat ? 'text' : 'password';
+		btn.classList.toggle('is-shown', lihat);
+		btn.setAttribute('aria-label', lihat ? 'Sembunyikan password' : 'Tampilkan password');
+		btn.title = btn.getAttribute('aria-label');
+		input.focus();
+	});
+});
+</script>
 </body>
 </html>
