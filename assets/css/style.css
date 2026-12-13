@@ -475,8 +475,9 @@ address.footer-links { font-size: .9rem; color: rgba(255,255,255,.7); line-heigh
 	.lead-body { text-align: center; text-align-last: center; text-wrap: pretty; }
 }
 @media (max-width: 575.98px) {
-	.lead-title { white-space: nowrap; font-size: min(1rem, calc((100vw - 34px) / 32.4)); }
-	.lead-body { margin-top: .2rem; font-size: .86rem; line-height: 1.4; }
+	.hero-lead { font-size: min(1rem, calc((100vw - 34px) / 32.4)); }
+	.lead-title { white-space: nowrap; }
+	.lead-body { margin-top: .15rem; line-height: 1.45; }
 }
 
 /* Tombol lihat/sembunyikan password di halaman login dan buat akun */
