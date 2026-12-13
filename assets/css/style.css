@@ -437,15 +437,15 @@ address.footer-links { font-size: .9rem; color: rgba(255,255,255,.7); line-heigh
 .login-logo { height: 56px; width: auto; display: block; margin: 0 auto 1rem; }
 .login-title { font-size: 1.35rem; font-weight: 700; text-align: center; margin-bottom: .2rem; }
 .login-sub { font-size: .85rem; color: var(--rj-muted); text-align: center; margin-bottom: 1.4rem; }
-/* kepanjangan RINJANI di halaman login dibuat satu baris; di HP yang sempit boleh turun baris */
-.login-sub.satu-baris { white-space: nowrap; }
-@media (max-width: 480px) { .login-sub.satu-baris { white-space: normal; } }
+/* kepanjangan RINJANI dan tulisan bawah tetap satu baris; ukuran huruf mengecil mengikuti lebar layar HP */
+.login-sub.satu-baris { white-space: nowrap; font-size: min(.85rem, calc((100vw - 76px) / 26.6)); }
+@media (max-width: 480px) { .login-card { padding: 1.8rem 1.2rem; } }
 .login-demo {
 	margin-top: 1.4rem; padding: .8rem 1rem; border-radius: 12px;
 	background: var(--rj-green-soft); font-size: .82rem; color: var(--rj-ink);
 }
 .login-demo code { color: var(--rj-green-dark); }
-.login-foot { color: rgba(255, 255, 255, .8); font-size: .85rem; margin: 1.2rem 0 0; text-align: center; }
+.login-foot { color: rgba(255, 255, 255, .8); font-size: min(.85rem, calc((100vw - 36px) / 27.9)); white-space: nowrap; margin: 1.2rem 0 0; text-align: center; }
 
 /* Info pengguna di navbar */
 .user-chip { font-size: .85rem; font-weight: 600; color: var(--rj-ink); white-space: nowrap; max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
