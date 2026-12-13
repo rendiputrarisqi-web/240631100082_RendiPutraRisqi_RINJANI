@@ -8,6 +8,7 @@ Proyek UAS **Pemrograman CMS** — Program Studi Pendidikan Informatika, Univers
 Gasal 2026/2027.
 
 | | |
+|---|---|
 | Nama | Rendi Putra Risqi |
 | NIM | 240631100082 |
 | Kelas | 5C |
