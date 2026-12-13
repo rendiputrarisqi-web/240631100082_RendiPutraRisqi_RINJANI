@@ -17,7 +17,7 @@
 				<span class="lead-body">Mencatat setiap barang, jumlah, kategori, lokasi, dan kondisinya.
 				Tidak ada lagi alat yang hilang tanpa jejak.</span>
 			</p>
-			<div class="d-flex flex-wrap justify-content-center gap-2">
+			<div class="d-flex flex-wrap justify-content-center gap-2 hero-tombol">
 				<a href="<?= site_url('inventaris') ?>" class="btn btn-rj-dark rounded-pill px-4">
 					Lihat Inventaris
 				</a>

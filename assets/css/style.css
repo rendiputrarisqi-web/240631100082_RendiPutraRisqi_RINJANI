@@ -110,6 +110,8 @@ a { color: var(--rj-green-dark); }
 .btn-rj-dark { background: var(--rj-green-deep); border-color: var(--rj-green-deep); color: #fff; }
 .btn-rj-dark:hover { background: #0a1736; color: #fff; }
 .btn-light { color: var(--rj-green-deep); }
+/* dua tombol di hero dibuat sama lebar */
+.hero-tombol .btn { min-width: 13rem; }
 
 .btn-icon {
 	width: 36px; height: 36px; padding: 0; border-radius: 12px;
