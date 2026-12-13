@@ -470,14 +470,13 @@ address.footer-links { font-size: .9rem; color: rgba(255,255,255,.7); line-heigh
 	.site-footer .col-5, .site-footer .col-7 { width: 100%; }
 }
 
-/* Teks hero di layar sempit: "RINJANI" di baris sendiri, kepanjangannya satu baris di bawahnya */
+/* Teks hero di layar sempit: susunan sama dengan laptop, baris RINJANI tetap satu baris, jarak baris rapat */
 @media (max-width: 767.98px) {
 	.lead-body { text-align: center; text-align-last: center; text-wrap: pretty; }
 }
 @media (max-width: 575.98px) {
-	.lead-title strong { display: block; font-size: 1.15rem; letter-spacing: .03em; }
-	.lead-kepanjangan { display: block; white-space: nowrap; font-size: min(.95rem, calc((100vw - 34px) / 28.2)); }
-	.lead-body { margin-top: .55rem; font-size: .92rem; line-height: 1.55; }
+	.lead-title { white-space: nowrap; font-size: min(1rem, calc((100vw - 34px) / 32.4)); }
+	.lead-body { margin-top: .2rem; font-size: .86rem; line-height: 1.4; }
 }
 
 /* Tombol lihat/sembunyikan password di halaman login dan buat akun */
