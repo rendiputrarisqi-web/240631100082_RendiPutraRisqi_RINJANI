@@ -469,24 +469,24 @@ address.footer-links { font-size: .9rem; color: rgba(255,255,255,.7); line-heigh
 
 /* Tombol lihat/sembunyikan password di halaman login dan buat akun */
 .pw-wrap { position: relative; }
-.pw-wrap .form-control { padding-right: 3.6rem; }
+.pw-wrap .form-control { padding-right: 3.2rem; }
 .pw-wrap .form-control.is-invalid { background-position: right 3.4rem center; padding-right: 5.4rem; }
 .pw-toggle {
-	position: absolute; top: 5px; bottom: 5px; right: 5px; width: 44px;
+	position: absolute; top: 6px; bottom: 6px; right: 6px; width: 36px;
 	display: flex; align-items: center; justify-content: center;
-	border: 0; border-radius: 10px; padding: 0;
+	border: 0; border-radius: 9px; padding: 0;
 	background: var(--rj-green-soft); color: var(--rj-green);
 	transition: background-color .15s ease, color .15s ease;
 }
 .pw-toggle:hover, .pw-toggle:focus-visible { background: #d6e1f5; color: var(--rj-green-deep); outline: none; }
-.pw-toggle .bi { font-size: 1.3rem; line-height: 1; }
+.pw-toggle .bi { font-size: 1.05rem; line-height: 1; }
 .pw-toggle .ikon-tutup, .pw-toggle.is-shown .ikon-lihat { display: none; }
 .pw-toggle.is-shown .ikon-tutup { display: inline; }
 
 /* Ikon di kiri kolom isian login / buat akun */
 .in-wrap { position: relative; }
-.in-wrap .form-control { padding-left: 2.9rem; }
+.in-wrap .form-control { padding-left: 2.6rem; }
 .in-ikon {
 	position: absolute; left: 1rem; top: 50%; transform: translateY(-50%);
-	color: var(--rj-green); font-size: 1.15rem; line-height: 1; pointer-events: none;
+	color: var(--rj-green); font-size: .95rem; line-height: 1; pointer-events: none;
 }
