@@ -36,6 +36,17 @@ class Inventaris_model extends CI_Model {
 	/** Pilihan kondisi (sama dengan ENUM di database). */
 	public static $kondisi = array('Baik', 'Rusak Ringan', 'Rusak Berat');
 
+	/** Awalan kode barang per kategori (dipakai untuk kode otomatis). */
+	public static $awalan_kode = array(
+		'Komputer & Laptop'        => 'KOM',
+		'Jaringan'                 => 'JAR',
+		'Multimedia'               => 'MUL',
+		'Elektronika & IoT'        => 'ELK',
+		'Furnitur'                 => 'FUR',
+		'Alat Tulis & Habis Pakai' => 'ATK',
+		'Lainnya'                  => 'LNY',
+	);
+
 	/** Pilihan satuan. */
 	public static $satuan = array('unit', 'set', 'buah', 'roll', 'rim', 'pak');
 
@@ -49,6 +60,9 @@ class Inventaris_model extends CI_Model {
 	 */
 	public function get_all($filter = array(), $limit = NULL, $offset = 0)
 	{
+		// Kolom tambahan "dipinjam": jumlah unit yang sedang dipinjam (tabel peminjaman).
+		$this->db->select($this->table . '.*, (SELECT COALESCE(SUM(p.jumlah), 0) FROM peminjaman p'
+			. ' WHERE p.id_barang = ' . $this->table . '.id_barang AND p.status = \'Dipinjam\') AS dipinjam', FALSE);
 		$this->_terapkan_filter($filter);
 		$this->db->order_by('kode_barang', 'ASC');
 
@@ -118,6 +132,30 @@ class Inventaris_model extends CI_Model {
 			$this->db->where($this->pk . ' !=', (int) $kecuali_id);
 		}
 		return $this->db->count_all_results($this->table) > 0;
+	}
+
+	/**
+	 * Kode barang berikutnya untuk sebuah kategori.
+	 * Contoh: jika kode Komputer terakhir KOM-003, hasilnya KOM-004.
+	 */
+	public function kode_berikutnya($kategori)
+	{
+		if ( ! isset(self::$awalan_kode[$kategori]))
+		{
+			return '';
+		}
+		$awalan = self::$awalan_kode[$kategori];
+
+		$this->db->select('kode_barang');
+		$this->db->like('kode_barang', $awalan . '-', 'after');
+		$terbesar = 0;
+		foreach ($this->db->get($this->table)->result() as $row)
+		{
+			$angka = (int) substr($row->kode_barang, strlen($awalan) + 1);
+			$terbesar = max($terbesar, $angka);
+		}
+
+		return $awalan . '-' . str_pad($terbesar + 1, 3, '0', STR_PAD_LEFT);
 	}
 
 	/* =========================================================

@@ -11,6 +11,8 @@ defined('BASEPATH') OR exit('No direct script access allowed');
  *   edit()    -> menampilkan form edit (data lama sudah terisi)
  *   update()  -> UPDATE : validasi lalu update ke database
  *   hapus()   -> DELETE : hanya lewat POST setelah konfirmasi modal
+ *   cetak()   -> halaman siap cetak / simpan PDF (ikut filter)
+ *   kode_berikutnya() -> kode barang otomatis (JSON) untuk form tambah
  */
 class Inventaris extends MY_Controller {
 
@@ -58,6 +60,35 @@ class Inventaris extends MY_Controller {
 		$this->load->view('templates/footer', $data);
 	}
 
+	/**
+	 * Halaman cetak / simpan PDF daftar barang.
+	 * Filter yang sedang dipakai di halaman daftar ikut terbawa,
+	 * tetapi tanpa pagination (semua baris ditampilkan).
+	 */
+	public function cetak()
+	{
+		$filter = array(
+			'q'        => trim((string) $this->input->get('q', TRUE)),
+			'kategori' => (string) $this->input->get('kategori'),
+			'lokasi'   => (string) $this->input->get('lokasi'),
+			'kondisi'  => (string) $this->input->get('kondisi'),
+		);
+		$barang = $this->Inventaris_model->get_all($filter);
+
+		$total_unit = 0;
+		foreach ($barang as $b)
+		{
+			$total_unit += (int) $b->jumlah;
+		}
+
+		$this->load->view('inventaris/cetak', array(
+			'judul'      => 'Cetak Data Inventaris',
+			'filter'     => $filter,
+			'barang'     => $barang,
+			'total_unit' => $total_unit,
+		));
+	}
+
 	/* =========================================================
 	 * CREATE
 	 * ======================================================= */
@@ -86,6 +117,19 @@ class Inventaris extends MY_Controller {
 		$this->Inventaris_model->insert($this->_ambil_input());
 		$this->session->set_flashdata('sukses', 'Barang baru berhasil ditambahkan ke inventaris.');
 		redirect('inventaris');
+	}
+
+	/**
+	 * Mengembalikan kode barang berikutnya (JSON) untuk kategori yang dipilih.
+	 * Dipanggil oleh JavaScript di form tambah: inventaris/kode-berikutnya?kategori=...
+	 */
+	public function kode_berikutnya()
+	{
+		$this->hanya_admin();
+		$kode = $this->Inventaris_model->kode_berikutnya((string) $this->input->get('kategori'));
+		$this->output
+			->set_content_type('application/json')
+			->set_output(json_encode(array('kode' => $kode)));
 	}
 
 	/* =========================================================
@@ -135,6 +179,15 @@ class Inventaris extends MY_Controller {
 		}
 
 		$item = $this->_cari_atau_404($id);
+
+		// Barang yang masih dipinjam tidak boleh dihapus.
+		$this->load->model('Peminjaman_model');
+		if ($this->Peminjaman_model->sedang_dipinjam($item->id_barang) > 0)
+		{
+			$this->session->set_flashdata('gagal', 'Barang "' . $item->nama_barang . '" masih dipinjam, tunggu sampai dikembalikan.');
+			redirect('inventaris');
+		}
+
 		$this->Inventaris_model->delete($item->id_barang);
 		$this->session->set_flashdata('sukses', 'Barang "' . $item->nama_barang . '" berhasil dihapus.');
 		redirect('inventaris');

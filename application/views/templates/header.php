@@ -54,6 +54,10 @@
 							Data Inventaris</a>
 					</li>
 					<li class="nav-item">
+						<a class="nav-link <?= $menu === 'peminjaman' ? 'active' : '' ?>" href="<?= site_url('peminjaman') ?>">
+							Peminjaman<?php if ( ! empty($pinjam_menunggu)): ?> <span class="nav-badge" title="Pengajuan menunggu persetujuan"><?= (int) $pinjam_menunggu ?></span><?php endif; ?></a>
+					</li>
+					<li class="nav-item">
 						<a class="nav-link" href="<?= site_url() ?>#kategori">
 							Kategori</a>
 					</li>

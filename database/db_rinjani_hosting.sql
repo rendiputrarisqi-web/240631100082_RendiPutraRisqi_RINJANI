@@ -8,6 +8,8 @@
 
 -- Versi hosting: impor ke database yang sudah dibuat di panel hosting.
 
+-- peminjaman dihapus lebih dulu karena punya foreign key ke inventaris dan users
+DROP TABLE IF EXISTS `peminjaman`;
 DROP TABLE IF EXISTS `inventaris`;
 
 CREATE TABLE `inventaris` (
@@ -67,7 +69,40 @@ CREATE TABLE `users` (
 
 -- Akun contoh (password disimpan sebagai hash bcrypt dari password_hash() PHP)
 -- admin     / admin123
--- mahasiswa / mahasiswa123
-INSERT INTO `users` (`username`, `password`, `nama`, `role`) VALUES
-('admin',     '$2y$10$.KmHGCQQ6BTY.mi19.rARuMpt5d87ad3nlus6H6Cl0hH/yBElQzKy', 'Admin Laboratorium', 'admin'),
-('mahasiswa', '$2y$10$7IMcyBGxtDYJ8LuHRR/EQ.x/Pi.UoiWvsqs8RW3aHA9/zKhOBa9FK', 'Mahasiswa Pendidikan Informatika', 'mahasiswa');
+-- mahasiswa / mahasiswa123  (bisa juga login dengan NIM 240631100001)
+INSERT INTO `users` (`username`, `nim`, `password`, `nama`, `role`) VALUES
+('admin',     NULL, '$2y$10$.KmHGCQQ6BTY.mi19.rARuMpt5d87ad3nlus6H6Cl0hH/yBElQzKy', 'Admin Laboratorium', 'admin'),
+('mahasiswa', '240631100001', '$2y$10$7IMcyBGxtDYJ8LuHRR/EQ.x/Pi.UoiWvsqs8RW3aHA9/zKhOBa9FK', 'Mahasiswa Pendidikan Informatika', 'mahasiswa');
+
+-- ------------------------------------------------------------
+-- Tabel peminjaman barang oleh mahasiswa
+-- Status: Menunggu -> (Dipinjam | Ditolak) -> Dikembalikan
+-- ------------------------------------------------------------
+
+DROP TABLE IF EXISTS `peminjaman`;
+
+CREATE TABLE `peminjaman` (
+  `id_pinjam`         INT(11) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `id_barang`         INT(11) UNSIGNED NOT NULL,
+  `id_user`           INT(11) UNSIGNED NOT NULL,
+  `jumlah`            INT(11) UNSIGNED NOT NULL,
+  `tanggal_pinjam`    DATE NOT NULL,
+  `tanggal_kembali`   DATE NOT NULL,
+  `keperluan`         VARCHAR(255) NOT NULL,
+  `status`            ENUM('Menunggu','Dipinjam','Ditolak','Dikembalikan') NOT NULL DEFAULT 'Menunggu',
+  `dikembalikan_pada` DATETIME NULL DEFAULT NULL,
+  `created_at`        DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at`        DATETIME NULL DEFAULT NULL,
+  PRIMARY KEY (`id_pinjam`),
+  KEY `idx_status` (`status`),
+  KEY `idx_barang` (`id_barang`),
+  KEY `idx_user` (`id_user`),
+  CONSTRAINT `fk_pinjam_barang` FOREIGN KEY (`id_barang`) REFERENCES `inventaris` (`id_barang`) ON DELETE CASCADE,
+  CONSTRAINT `fk_pinjam_user` FOREIGN KEY (`id_user`) REFERENCES `users` (`id_user`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Contoh peminjaman oleh akun mahasiswa
+INSERT INTO `peminjaman` (`id_barang`, `id_user`, `jumlah`, `tanggal_pinjam`, `tanggal_kembali`, `keperluan`, `status`, `dikembalikan_pada`) VALUES
+((SELECT id_barang FROM inventaris WHERE kode_barang = 'ELK-001'), (SELECT id_user FROM users WHERE username = 'mahasiswa'), 5, '2026-12-08', '2026-12-15', 'Praktikum Sistem Tertanam kelompok 3', 'Dipinjam', NULL),
+((SELECT id_barang FROM inventaris WHERE kode_barang = 'MUL-001'), (SELECT id_user FROM users WHERE username = 'mahasiswa'), 1, '2026-12-14', '2026-12-14', 'Presentasi seminar proposal', 'Menunggu', NULL),
+((SELECT id_barang FROM inventaris WHERE kode_barang = 'MUL-002'), (SELECT id_user FROM users WHERE username = 'mahasiswa'), 1, '2026-12-01', '2026-12-03', 'Dokumentasi kegiatan HIMAPIF', 'Dikembalikan', '2026-12-03 15:20:00');

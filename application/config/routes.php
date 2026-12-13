@@ -22,3 +22,13 @@ $route['inventaris/simpan']        = 'inventaris/simpan';
 $route['inventaris/edit/(:num)']   = 'inventaris/edit/$1';
 $route['inventaris/update/(:num)'] = 'inventaris/update/$1';
 $route['inventaris/hapus/(:num)']  = 'inventaris/hapus/$1';
+$route['inventaris/kode-berikutnya'] = 'inventaris/kode_berikutnya';
+$route['inventaris/cetak']          = 'inventaris/cetak';
+
+$route['peminjaman']                     = 'peminjaman/index';
+$route['peminjaman/ajukan/(:num)']       = 'peminjaman/ajukan/$1';
+$route['peminjaman/simpan/(:num)']       = 'peminjaman/simpan/$1';
+$route['peminjaman/setujui/(:num)']      = 'peminjaman/setujui/$1';
+$route['peminjaman/tolak/(:num)']        = 'peminjaman/tolak/$1';
+$route['peminjaman/kembalikan/(:num)']   = 'peminjaman/kembalikan/$1';
+$route['peminjaman/batal/(:num)']        = 'peminjaman/batal/$1';

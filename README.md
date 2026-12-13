@@ -34,11 +34,12 @@ Gasal 2026/2027.
 
 | Peran | Username | Password | Hak akses |
 |---|---|---|---|
-| Admin | `admin` | `admin123` | Melihat, menambah, mengubah, menghapus |
-| Mahasiswa | `mahasiswa` | `mahasiswa123` | Hanya melihat dan mencari |
+| Admin | `admin` | `admin123` | Mengelola barang (tambah, ubah, hapus) dan memproses peminjaman |
+| Mahasiswa | `mahasiswa` atau NIM `240631100001` | `mahasiswa123` | Melihat, mencari, mencetak, dan mengajukan peminjaman |
 
-- **Buat akun**: pengguna baru dapat mendaftar sendiri dan otomatis berperan mahasiswa.
-  Akun admin hanya dibuat langsung di database.
+- **Buat akun**: pengguna baru dapat mendaftar sendiri dengan **NIM (12 digit, unik)** dan otomatis
+  berperan mahasiswa. Akun admin hanya dibuat langsung di database dan tidak memakai NIM.
+- **Login** bisa memakai username atau NIM (khusus mahasiswa). Password dapat ditampilkan dengan tombol mata.
 - Semua halaman wajib login; mahasiswa yang membuka alamat tambah/ubah/hapus ditolak.
 
 **Pengelolaan inventaris (CRUD)**
@@ -53,6 +54,17 @@ Gasal 2026/2027.
 - Pesan sukses/gagal setelah setiap aksi (flashdata)
 - Lokasi sesuai lab Pendidikan Informatika: Lab SIP, Lab KOMJAR, Lab BEP, Ruang Jurusan, Gudang Jurusan
 - Tampilan responsif (laptop & ponsel), logo dan ikon kategori buatan sendiri (Canva)
+- **Kode barang otomatis**: saat kategori dipilih di form tambah, kode berikutnya terisi sendiri
+  (mis. Komputer → `KOM-004`), tetap boleh diubah
+- **Cetak / simpan PDF**: tombol *Cetak* di daftar barang membuka laporan siap cetak sesuai filter
+
+**Peminjaman barang** (tabel `peminjaman`)
+
+- Mahasiswa menekan *Pinjam* pada barang, mengisi jumlah, tanggal pinjam–kembali, dan keperluan
+- Jumlah dibatasi stok tersedia (jumlah barang dikurangi yang sedang dipinjam); barang rusak berat tidak bisa dipinjam
+- Admin menyetujui / menolak pengajuan, lalu menandai barang yang sudah dikembalikan
+- Status: Menunggu → Dipinjam → Dikembalikan (atau Ditolak); yang lewat tanggal kembali diberi label *Terlambat*
+- Mahasiswa dapat membatalkan pengajuan yang masih menunggu; barang yang masih dipinjam tidak bisa dihapus
 
 ## Struktur Folder (bagian yang dibuat)
 
@@ -62,29 +74,33 @@ application/
 │   ├── autoload.php          # memuat database, session, form_validation, helper
 │   ├── config.php            # base_url
 │   ├── database.php          # koneksi ke db_rinjani
-│   └── routes.php            # default_controller = home, rute login/daftar/logout
+│   └── routes.php            # default_controller = home, rute login, inventaris, peminjaman
 ├── core/
-│   └── MY_Controller.php     # cek login + hanya_admin() untuk semua halaman
+│   └── MY_Controller.php     # cek login, hanya_admin(), hanya_mahasiswa()
 ├── controllers/
 │   ├── Auth.php              # login, buat akun, logout
 │   ├── Home.php              # halaman utama
-│   └── Inventaris.php        # CRUD inventaris
+│   ├── Inventaris.php        # CRUD inventaris, cetak, kode otomatis
+│   └── Peminjaman.php        # pengajuan, persetujuan, pengembalian
 ├── helpers/
 │   └── format_helper.php     # tanggal_indo(), angka(), kelas_kondisi(), ikon_kategori()
 ├── models/
 │   ├── Inventaris_model.php
+│   ├── Peminjaman_model.php
 │   └── User_model.php
 └── views/
     ├── auth/login.php, daftar.php
     ├── templates/header.php, footer.php
     ├── home/index.php
-    └── inventaris/index.php, form.php
+    ├── inventaris/index.php, form.php, cetak.php
+    └── peminjaman/index.php, form.php
 assets/
 ├── css/style.css
 ├── js/app.js
 └── img/                      # foto hero, logo, favicon, ikon kategori
 database/
-└── db_rinjani.sql            # tabel inventaris + users beserta data contoh
+├── db_rinjani.sql            # tabel inventaris, users, peminjaman + data contoh (XAMPP)
+└── db_rinjani_hosting.sql    # isi sama, tanpa CREATE DATABASE (untuk hosting)
 docs/
 ├── DOKUMENTASI.md
 └── screenshots/
@@ -100,8 +116,8 @@ index.php
    - Windows: `C:\xampp\htdocs\rinjani`
 3. **Jalankan Apache dan MySQL** dari XAMPP.
 4. **Import database**: buka <http://localhost/phpmyadmin> → tab **Impor** → pilih
-   `database/db_rinjani.sql` → **Kirim**. Database `db_rinjani` beserta tabel `inventaris` dan `users`
-   akan terbuat.
+   `database/db_rinjani.sql` → **Kirim**. Database `db_rinjani` beserta tabel `inventaris`, `users`, dan
+   `peminjaman` akan terbuat.
 5. **Cek koneksi** di `application/config/database.php` (default XAMPP: `root`, password kosong).
 6. **Buka** <http://localhost/rinjani> lalu login dengan salah satu akun di atas.
 
@@ -118,6 +134,9 @@ index.php
 | Daftar inventaris | `http://localhost/rinjani/index.php/inventaris` |
 | Tambah barang (admin) | `http://localhost/rinjani/index.php/inventaris/tambah` |
 | Ubah barang (admin) | `http://localhost/rinjani/index.php/inventaris/edit/{id}` |
+| Cetak daftar barang | `http://localhost/rinjani/index.php/inventaris/cetak` |
+| Peminjaman | `http://localhost/rinjani/index.php/peminjaman` |
+| Ajukan pinjam (mahasiswa) | `http://localhost/rinjani/index.php/peminjaman/ajukan/{id_barang}` |
 | Keluar | `http://localhost/rinjani/index.php/logout` |
 
 ## Pengujian
@@ -125,7 +144,7 @@ index.php
 | No | Skenario | Hasil |
 |---|---|---|
 | 1 | Buka aplikasi tanpa login | Diarahkan ke halaman login |
-| 2 | Login dengan password salah | Pesan "Username atau password salah." |
+| 2 | Login dengan password salah | Pesan "Username/NIM atau password salah." |
 | 3 | Buat akun dengan username yang sudah ada | Ditolak: "Username sudah dipakai" |
 | 4 | Buat akun dengan data benar, lalu login | Masuk sebagai mahasiswa |
 | 5 | Mahasiswa membuka halaman tambah | Ditolak dengan pesan "Hanya admin…" |
@@ -136,6 +155,14 @@ index.php
 | 10 | Admin menghapus barang (Batal / Ya, Hapus) | Batal: data tetap. Ya: data terhapus |
 | 11 | Cari & filter (mis. lokasi Lab KOMJAR) | Hanya baris yang cocok tampil |
 | 12 | Buka di ukuran layar ponsel | Menu jadi tombol, tabel bisa digeser |
+| 13 | Buat akun dengan NIM berhuruf / kurang dari 12 digit / sudah terdaftar | Ditolak dengan pesan sesuai |
+| 14 | Login mahasiswa memakai NIM | Masuk seperti login dengan username |
+| 15 | Pilih kategori di form tambah | Kode barang terisi otomatis (mis. `KOM-004`) |
+| 16 | Tekan *Cetak* setelah memfilter | Laporan berisi baris yang cocok, siap cetak / PDF |
+| 17 | Mahasiswa mengajukan pinjam melebihi stok / tanggal kembali sebelum tanggal pinjam | Ditolak dengan pesan |
+| 18 | Admin menyetujui pengajuan | Status Dipinjam, stok tersedia berkurang |
+| 19 | Admin menghapus barang yang sedang dipinjam | Ditolak: "masih dipinjam" |
+| 20 | Admin menandai barang dikembalikan | Status Dikembalikan, stok tersedia pulih |
 
 Dokumentasi lengkap (deskripsi masalah, struktur tabel, alur MVC dan login, tangkapan layar,
 naskah video) ada di [`docs/DOKUMENTASI.md`](docs/DOKUMENTASI.md).

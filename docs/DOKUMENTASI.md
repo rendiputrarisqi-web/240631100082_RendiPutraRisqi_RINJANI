@@ -36,6 +36,10 @@ beberapa orang. Akibatnya:
 | Hapus data (Delete) | Modal konfirmasi; penghapusan hanya lewat metode POST |
 | Pesan ke pengguna | Notifikasi sukses (toast) setelah tambah, ubah, hapus |
 | Responsif | Bootstrap 5: navbar menyusut jadi tombol menu, tabel bisa digeser di ponsel |
+| Login & buat akun | Admin dan mahasiswa; buat akun dengan NIM 12 digit; login dengan username atau NIM; tombol lihat password |
+| Kode barang otomatis | Kode terisi sesuai kategori (mis. `KOM-004`) lewat `Inventaris::kode_berikutnya()` |
+| Cetak / PDF | Laporan daftar barang siap cetak sesuai filter (`inventaris/cetak`) |
+| Peminjaman | Mahasiswa mengajukan, admin menyetujui/menolak dan menandai pengembalian; stok tersedia dihitung otomatis |
 | Tambahan (opsional) | Pencarian, filter, pagination, animasi saat scroll, loading screen |
 
 ## 4. Struktur Tabel
@@ -68,13 +72,30 @@ beberapa orang. Akibatnya:
 | `nama` | VARCHAR(100) | Nama tampilan |
 | `role` | ENUM('admin','mahasiswa') | Hak akses |
 
-Akun contoh: `admin` / `admin123` (boleh tambah, ubah, hapus) dan `mahasiswa` / `mahasiswa123` (hanya melihat).
+Akun contoh: `admin` / `admin123` (mengelola barang dan peminjaman) dan `mahasiswa` (atau NIM `240631100001`) / `mahasiswa123` (melihat dan meminjam).
+
+### Tabel `peminjaman`
+
+| Kolom | Tipe | Keterangan |
+|---|---|---|
+| `id_pinjam` | INT(11) UNSIGNED, AUTO_INCREMENT | **Primary key** |
+| `id_barang` | INT(11) UNSIGNED | **Foreign key** ke `inventaris.id_barang` |
+| `id_user` | INT(11) UNSIGNED | **Foreign key** ke `users.id_user` (peminjam) |
+| `jumlah` | INT(11) UNSIGNED | Jumlah unit yang dipinjam |
+| `tanggal_pinjam` | DATE | Tanggal mulai pinjam |
+| `tanggal_kembali` | DATE | Rencana tanggal kembali (maks. 30 hari) |
+| `keperluan` | VARCHAR(255) | Alasan peminjaman |
+| `status` | ENUM('Menunggu','Dipinjam','Ditolak','Dikembalikan') | Alur persetujuan |
+| `dikembalikan_pada` | DATETIME, NULL | Waktu admin menandai barang kembali |
+| `created_at`, `updated_at` | DATETIME | Waktu dibuat / diubah |
+
+Stok tersedia = `inventaris.jumlah` − jumlah peminjaman berstatus **Dipinjam**.
 
 ### Alur login
 
-1. Semua controller halaman (`Home`, `Inventaris`) mewarisi `application/core/MY_Controller.php`.
+1. Semua controller halaman (`Home`, `Inventaris`, `Peminjaman`) mewarisi `application/core/MY_Controller.php`.
    Di konstruktornya dicek `session->userdata('login')`; jika belum login, diarahkan ke `login`.
-2. `Auth::login()` memvalidasi form, lalu `User_model->cek_login()` mencocokkan password dengan `password_verify()`.
+2. `Auth::login()` memvalidasi form, lalu `User_model->cek_login()` mencari akun (jika yang diketik 12 digit angka dicari sebagai NIM, selain itu sebagai username) dan mencocokkan password dengan `password_verify()`.
 3. Jika cocok, data `nama` dan `role` disimpan di session dan pengguna diarahkan ke beranda.
 4. Method `tambah`, `simpan`, `edit`, `update`, `hapus` memanggil `hanya_admin()`; mahasiswa yang mencoba akan dikembalikan ke daftar dengan pesan peringatan. Tombol Tambah/Ubah/Hapus juga disembunyikan di view untuk mahasiswa.
 5. `Auth::logout()` menghapus data session.
@@ -97,9 +118,9 @@ Browser ◄──────────────── HTML + Bootstrap ◄
 
 | Bagian | File | Tugas |
 |---|---|---|
-| **Model** | `models/Inventaris_model.php` | Semua query: `get_all`, `count_all`, `get_by_id`, `insert`, `update`, `delete`, `statistik`, `rekap_kategori`, `kode_sudah_ada` |
-| **View** | `views/templates/*`, `views/home/index.php`, `views/inventaris/index.php`, `views/inventaris/form.php` | Hanya menampilkan data; tidak ada query di view |
-| **Controller** | `controllers/Home.php`, `controllers/Inventaris.php` | Menerima request, validasi, memanggil model, memilih view, membuat flashdata |
+| **Model** | `models/Inventaris_model.php`, `models/Peminjaman_model.php`, `models/User_model.php` | Semua query: `get_all`, `count_all`, `get_by_id`, `insert`, `update`, `delete`, `statistik`, `rekap_kategori`, `kode_sudah_ada`, `kode_berikutnya`, `tersedia`, `ubah_status`, `cek_login` |
+| **View** | `views/templates/*`, `views/home/index.php`, `views/inventaris/*`, `views/peminjaman/*`, `views/auth/*` | Hanya menampilkan data; tidak ada query di view |
+| **Controller** | `controllers/Home.php`, `controllers/Inventaris.php`, `controllers/Peminjaman.php`, `controllers/Auth.php` | Menerima request, validasi, memanggil model, memilih view, membuat flashdata |
 
 ### Contoh alur "Tambah Barang"
 
@@ -147,6 +168,8 @@ Tangkapan layar diambil dari aplikasi yang berjalan di XAMPP (login sebagai admi
 | 2:20–2:55 | Tambah barang (sekali kosong, sekali benar) | Create + validasi + pesan sukses |
 | 2:55–3:15 | Ubah barang | Update, data lama terisi |
 | 3:15–3:35 | Hapus barang (Batal, lalu Ya) | Delete dengan konfirmasi |
+| (tambahan) | Pilih kategori di form tambah, lalu tombol Cetak | Kode otomatis dan laporan siap cetak |
+| (tambahan) | Mahasiswa pinjam barang → admin setujui → tandai kembali | Relasi tabel `peminjaman` ke `inventaris` dan `users`, stok tersedia |
 | 3:35–4:40 | VS Code: routes → `MY_Controller` → controller → model → view | Alur MVC dan alur login |
 | 4:40–5:00 | Mode ponsel (DevTools) | Tampilan responsif, penutup |
 

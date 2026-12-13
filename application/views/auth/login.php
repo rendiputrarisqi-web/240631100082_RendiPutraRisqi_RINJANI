@@ -32,10 +32,10 @@
 
 		<?= form_open('login', array('novalidate' => 'novalidate')) ?>
 			<div class="mb-3">
-				<label for="username" class="form-label">Username</label>
+				<label for="username" class="form-label">Username atau NIM</label>
 				<div class="in-wrap">
 					<i class="bi bi-person-fill in-ikon" aria-hidden="true"></i>
-					<input type="text" class="form-control<?= form_error('username') ? ' is-invalid' : '' ?>" id="username" placeholder="Username" name="username"
+					<input type="text" class="form-control<?= form_error('username') ? ' is-invalid' : '' ?>" id="username" placeholder="Username atau NIM" name="username"
 					       value="<?= set_value('username') ?>" autocomplete="username" autofocus>
 				</div>
 				<?= form_error('username') ?>

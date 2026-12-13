@@ -38,7 +38,9 @@ $err = function ($kolom) {
 					<div class="col-md-4">
 						<label for="kode_barang" class="form-label">Kode Barang <span class="text-danger">*</span></label>
 						<input type="text" class="form-control text-uppercase<?= $err('kode_barang') ?>" id="kode_barang" name="kode_barang"
-						       maxlength="20" placeholder="KOM-001" value="<?= $v('kode_barang') ?>" required>
+						       maxlength="20" placeholder="KOM-001" value="<?= $v('kode_barang') ?>" required
+						       <?php if ( ! $edit): ?>data-url-kode="<?= site_url('inventaris/kode-berikutnya') ?>"<?php endif; ?>>
+						<?php if ( ! $edit): ?><div class="form-text" id="kodeInfo">Terisi otomatis setelah kategori dipilih, boleh diubah.</div><?php endif; ?>
 						<?= form_error('kode_barang') ?>
 					</div>
 					<div class="col-md-8">
@@ -122,3 +124,24 @@ $err = function ($kolom) {
 		</div>
 	</div>
 </main>
+
+<?php if ( ! $edit): ?>
+<script>
+// Kode barang otomatis: saat kategori dipilih, minta kode berikutnya ke server
+// (Inventaris::kode_berikutnya). Jika admin sudah mengetik kode sendiri, tidak ditimpa.
+document.addEventListener('DOMContentLoaded', function () {
+	var kode = document.getElementById('kode_barang');
+	var kategori = document.getElementById('kategori');
+	if (!kode || !kategori) return;
+	var otomatis = kode.value.trim() === '';
+	kode.addEventListener('input', function () { otomatis = kode.value.trim() === ''; });
+	kategori.addEventListener('change', function () {
+		if (!otomatis || !kategori.value) return;
+		fetch(kode.dataset.urlKode + '?kategori=' + encodeURIComponent(kategori.value))
+			.then(function (r) { return r.json(); })
+			.then(function (d) { if (otomatis && d.kode) { kode.value = d.kode; } })
+			.catch(function () {});
+	});
+});
+</script>
+<?php endif; ?>

@@ -24,7 +24,8 @@ class Auth extends CI_Controller {
 			redirect('home');
 		}
 
-		$this->form_validation->set_rules('username', 'Username', 'required|trim');
+		// Kolom 'username' di form login bisa diisi username ATAU NIM (khusus mahasiswa).
+		$this->form_validation->set_rules('username', 'Username atau NIM', 'required|trim');
 		$this->form_validation->set_rules('password', 'Password', 'required');
 		$this->form_validation->set_message('required', '{field} wajib diisi.');
 		$this->form_validation->set_error_delimiters('<div class="invalid-feedback d-block">', '</div>');
@@ -50,7 +51,7 @@ class Auth extends CI_Controller {
 				redirect('home');
 			}
 
-			$this->session->set_flashdata('gagal', 'Username atau password salah.');
+			$this->session->set_flashdata('gagal', 'Username/NIM atau password salah.');
 			redirect('login');
 		}
 

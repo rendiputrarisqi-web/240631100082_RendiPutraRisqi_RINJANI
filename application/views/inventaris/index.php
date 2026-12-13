@@ -47,11 +47,18 @@ $ada_filter = $filter['q'] !== '' || $filter['kategori'] !== '' || $filter['loka
 
 	<div class="d-flex justify-content-between align-items-center my-4">
 		<h2 class="h5 fw-bold mb-0">Hasil</h2>
-		<?php if ($admin): ?>
-		<a href="<?= site_url('inventaris/tambah') ?>" class="btn btn-rj rounded-pill px-3">
-			Tambah Barang
-		</a>
-		<?php endif; ?>
+		<div class="d-flex gap-2">
+			<?php $qs = http_build_query(array_filter($filter, function ($v) { return $v !== ''; })); ?>
+			<a href="<?= site_url('inventaris/cetak') . ($qs ? '?' . $qs : '') ?>" target="_blank" rel="noopener"
+			   class="btn btn-outline-rj rounded-pill px-3" title="Cetak atau simpan PDF sesuai filter">
+				<i class="bi bi-printer"></i> Cetak
+			</a>
+			<?php if ($admin): ?>
+			<a href="<?= site_url('inventaris/tambah') ?>" class="btn btn-rj rounded-pill px-3">
+				Tambah Barang
+			</a>
+			<?php endif; ?>
+		</div>
 	</div>
 
 	<!-- ============ TABEL DATA ============ -->
@@ -74,7 +81,7 @@ $ada_filter = $filter['q'] !== '' || $filter['kategori'] !== '' || $filter['loka
 							<th scope="col">Lokasi</th>
 							<th scope="col" class="text-end">Jumlah</th>
 							<th scope="col">Kondisi</th>
-							<?php if ($admin): ?><th scope="col" class="text-end">Aksi</th><?php endif; ?>
+							<th scope="col" class="text-end">Aksi</th>
 						</tr>
 					</thead>
 					<tbody>
@@ -88,7 +95,13 @@ $ada_filter = $filter['q'] !== '' || $filter['kategori'] !== '' || $filter['loka
 								</td>
 								<td><?= html_escape($b->kategori) ?></td>
 								<td class="text-nowrap"><?= html_escape($b->lokasi) ?></td>
-								<td class="text-end text-nowrap fw-semibold"><?= angka($b->jumlah) ?> <small class="text-secondary fw-normal"><?= html_escape($b->satuan) ?></small></td>
+								<?php $tersedia = max(0, (int) $b->jumlah - (int) $b->dipinjam); ?>
+								<td class="text-end text-nowrap fw-semibold">
+									<?= angka($b->jumlah) ?> <small class="text-secondary fw-normal"><?= html_escape($b->satuan) ?></small>
+									<?php if ((int) $b->dipinjam > 0): ?>
+										<div class="small fw-normal text-secondary"><?= angka($tersedia) ?> tersedia</div>
+									<?php endif; ?>
+								</td>
 								<td><span class="badge-kondisi <?= kelas_kondisi($b->kondisi) ?>"><?= html_escape($b->kondisi) ?></span></td>
 								<?php if ($admin): ?>
 								<td class="text-end text-nowrap">
@@ -102,6 +115,16 @@ $ada_filter = $filter['q'] !== '' || $filter['kategori'] !== '' || $filter['loka
 									        data-kode="<?= html_escape($b->kode_barang) ?>">
 										<i class="bi bi-trash3"></i><span class="visually-hidden">Hapus</span>
 									</button>
+								</td>
+								<?php else: ?>
+								<td class="text-end text-nowrap">
+									<?php if ($b->kondisi === 'Rusak Berat'): ?>
+										<span class="small text-secondary">Tidak dapat dipinjam</span>
+									<?php elseif ($tersedia < 1): ?>
+										<span class="small text-secondary">Habis dipinjam</span>
+									<?php else: ?>
+										<a href="<?= site_url('peminjaman/ajukan/' . $b->id_barang) ?>" class="btn btn-outline-rj btn-sm rounded-pill px-3">Pinjam</a>
+									<?php endif; ?>
 								</td>
 								<?php endif; ?>
 							</tr>
