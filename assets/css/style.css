@@ -445,7 +445,7 @@ address.footer-links { font-size: .9rem; color: rgba(255,255,255,.7); line-heigh
 	background: var(--rj-green-soft); font-size: .82rem; color: var(--rj-ink);
 }
 .login-demo code { color: var(--rj-green-dark); }
-.login-foot { color: rgba(255, 255, 255, .8); font-size: .85rem; margin: 1.2rem 0 0; }
+.login-foot { color: rgba(255, 255, 255, .8); font-size: .85rem; margin: 1.2rem 0 0; text-align: center; }
 
 /* Info pengguna di navbar */
 .user-chip { font-size: .85rem; font-weight: 600; color: var(--rj-ink); white-space: nowrap; max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
