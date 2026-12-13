@@ -479,7 +479,7 @@ address.footer-links { font-size: .9rem; color: rgba(255,255,255,.7); line-heigh
 	transition: background-color .15s ease, color .15s ease;
 }
 .pw-toggle:hover, .pw-toggle:focus-visible { background: #d6e1f5; color: var(--rj-green-deep); outline: none; }
-.pw-toggle svg { width: 22px; height: 22px; }
+.pw-toggle .bi { font-size: 1.3rem; line-height: 1; }
 .pw-toggle .ikon-tutup, .pw-toggle.is-shown .ikon-lihat { display: none; }
 .pw-toggle.is-shown .ikon-tutup { display: inline; }
 
@@ -488,5 +488,5 @@ address.footer-links { font-size: .9rem; color: rgba(255,255,255,.7); line-heigh
 .in-wrap .form-control { padding-left: 2.9rem; }
 .in-ikon {
 	position: absolute; left: 1rem; top: 50%; transform: translateY(-50%);
-	color: var(--rj-green); line-height: 0; pointer-events: none;
+	color: var(--rj-green); font-size: 1.15rem; line-height: 1; pointer-events: none;
 }
