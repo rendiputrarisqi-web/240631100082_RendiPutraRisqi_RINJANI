@@ -13,7 +13,7 @@
 				<span class="highlight">Praktikum Lancar!</span>
 			</h1>
 			<p class="hero-lead">
-				<span class="lead-title"><strong>RINJANI</strong> (<span class="akronim">R</span>uang <span class="akronim">In</span>ventaris <span class="akronim">J</span>urusan d<span class="akronim">an</span> <span class="akronim">I</span>nstalasi Laboratorium)</span>
+				<span class="lead-title"><strong>RINJANI</strong> <span class="lead-kepanjangan">(<span class="akronim">R</span>uang <span class="akronim">In</span>ventaris <span class="akronim">J</span>urusan d<span class="akronim">an</span> <span class="akronim">I</span>nstalasi Laboratorium)</span></span>
 				<span class="lead-body">Mencatat setiap barang, jumlah, kategori, lokasi, dan kondisinya.
 				Tidak ada lagi alat yang hilang tanpa jejak.</span>
 			</p>
