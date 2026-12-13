@@ -71,6 +71,11 @@ class Auth extends CI_Controller {
 		$fv = $this->form_validation;
 		$fv->set_rules('nama', 'Nama lengkap', 'required|trim|min_length[3]|max_length[100]');
 		$fv->set_rules('username', 'Username', 'required|trim|min_length[4]|max_length[50]|alpha_dash|is_unique[users.username]');
+		$fv->set_rules('nim', 'NIM', 'required|trim|numeric|exact_length[12]|is_unique[users.nim]', array(
+			'numeric'      => 'NIM hanya boleh berisi angka.',
+			'exact_length' => 'NIM harus 12 digit.',
+			'is_unique'    => 'NIM sudah terdaftar.',
+		));
 		$fv->set_rules('password', 'Password', 'required|min_length[6]');
 		$fv->set_rules('konfirmasi', 'Konfirmasi password', 'required|matches[password]');
 
@@ -87,6 +92,7 @@ class Auth extends CI_Controller {
 			$this->User_model->daftar(
 				$this->input->post('nama', TRUE),
 				$this->input->post('username', TRUE),
+				$this->input->post('nim', TRUE),
 				$this->input->post('password')
 			);
 			$this->session->set_flashdata('sukses', 'Akun berhasil dibuat. Silakan login.');

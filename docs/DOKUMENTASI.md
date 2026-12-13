@@ -63,6 +63,7 @@ beberapa orang. Akibatnya:
 |---|---|---|
 | `id_user` | INT(11) UNSIGNED, AUTO_INCREMENT | **Primary key** |
 | `username` | VARCHAR(50), UNIQUE | Nama pengguna |
+| `nim` | VARCHAR(20), UNIQUE, NULL | NIM mahasiswa (diisi saat buat akun; akun admin dan contoh boleh kosong) |
 | `password` | VARCHAR(255) | Hash dari `password_hash()`, bukan password asli |
 | `nama` | VARCHAR(100) | Nama tampilan |
 | `role` | ENUM('admin','mahasiswa') | Hak akses |
@@ -77,7 +78,7 @@ Akun contoh: `admin` / `admin123` (boleh tambah, ubah, hapus) dan `mahasiswa` / 
 3. Jika cocok, data `nama` dan `role` disimpan di session dan pengguna diarahkan ke beranda.
 4. Method `tambah`, `simpan`, `edit`, `update`, `hapus` memanggil `hanya_admin()`; mahasiswa yang mencoba akan dikembalikan ke daftar dengan pesan peringatan. Tombol Tambah/Ubah/Hapus juga disembunyikan di view untuk mahasiswa.
 5. `Auth::logout()` menghapus data session.
-6. `Auth::daftar()` menampilkan form buat akun. Validasi: nama minimal 3 karakter, username unik (`is_unique[users.username]`), password minimal 6 karakter dan harus sama dengan konfirmasi (`matches[password]`). Akun baru disimpan dengan `password_hash()` dan peran `mahasiswa`.
+6. `Auth::daftar()` menampilkan form buat akun. Validasi: nama minimal 3 karakter, username unik (`is_unique[users.username]`), NIM wajib 12 digit angka dan belum terdaftar (`numeric|exact_length[12]|is_unique[users.nim]`), password minimal 6 karakter dan harus sama dengan konfirmasi (`matches[password]`). Akun baru disimpan dengan `password_hash()` dan peran `mahasiswa`.
 
 ## 5. Alur MVC
 

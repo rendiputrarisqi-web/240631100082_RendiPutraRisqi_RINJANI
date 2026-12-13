@@ -17,11 +17,12 @@ class User_model extends CI_Model {
 	}
 
 	/** Simpan akun baru. Password di-hash dulu sebelum disimpan. */
-	public function daftar($nama, $username, $password)
+	public function daftar($nama, $username, $nim, $password)
 	{
 		return $this->db->insert($this->table, array(
 			'nama'     => $nama,
 			'username' => $username,
+			'nim'      => $nim,
 			'password' => password_hash($password, PASSWORD_DEFAULT),
 			'role'     => 'mahasiswa', // akun baru selalu mahasiswa
 		));

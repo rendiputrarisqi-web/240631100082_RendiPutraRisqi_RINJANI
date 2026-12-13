@@ -55,12 +55,14 @@ DROP TABLE IF EXISTS `users`;
 CREATE TABLE `users` (
   `id_user`    INT(11) UNSIGNED NOT NULL AUTO_INCREMENT,
   `username`   VARCHAR(50)  NOT NULL,
+  `nim`        VARCHAR(20)  NULL DEFAULT NULL,
   `password`   VARCHAR(255) NOT NULL,
   `nama`       VARCHAR(100) NOT NULL,
   `role`       ENUM('admin','mahasiswa') NOT NULL DEFAULT 'mahasiswa',
   `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id_user`),
-  UNIQUE KEY `uk_username` (`username`)
+  UNIQUE KEY `uk_username` (`username`),
+  UNIQUE KEY `uk_nim` (`nim`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Akun contoh (password disimpan sebagai hash bcrypt dari password_hash() PHP)

@@ -43,6 +43,15 @@
 				<?= form_error('username') ?>
 			</div>
 			<div class="mb-3">
+				<label for="nim" class="form-label">NIM <small class="text-secondary">(12 digit)</small></label>
+				<div class="in-wrap">
+					<i class="bi bi-person-vcard-fill in-ikon" aria-hidden="true"></i>
+					<input type="text" class="form-control<?= form_error('nim') ? ' is-invalid' : '' ?>" id="nim" placeholder="NIM" name="nim"
+					       value="<?= set_value('nim') ?>" inputmode="numeric" maxlength="12" autocomplete="off">
+				</div>
+				<?= form_error('nim') ?>
+			</div>
+			<div class="mb-3">
 				<label for="password" class="form-label">Password <small class="text-secondary">(minimal 6 karakter)</small></label>
 				<div class="pw-wrap in-wrap">
 					<i class="bi bi-lock-fill in-ikon" aria-hidden="true"></i>
