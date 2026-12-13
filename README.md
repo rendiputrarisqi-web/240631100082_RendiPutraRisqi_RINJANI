@@ -14,6 +14,11 @@ Gasal 2026/2027.
 | Kelas | 5C |
 | Dosen | Krisna Raditya Pratama, M.Pd. |
 
+**Demo online:** https://rinjani-pif.infinityfreeapp.com  
+**Repositori:** https://github.com/rendiputrarisqi-web/240631100082_RendiPutraRisqi_RINJANI
+
+> Hosting gratis (InfinityFree), jadi halaman pertama kadang perlu beberapa detik untuk dimuat.
+
 ![Halaman utama RINJANI](docs/screenshots/01-beranda.png)
 
 ## Teknologi
