@@ -21,7 +21,7 @@
 	<div class="login-card">
 		<img class="login-logo" src="<?= base_url('assets/img/logo-navy.png') ?>" alt="RINJANI">
 		<h1 class="login-title">Buat Akun</h1>
-		<p class="login-sub">Daftar sebagai mahasiswa untuk melihat data inventaris.</p>
+		<p class="login-sub satu-baris-daftar">Daftar sebagai mahasiswa untuk melihat data inventaris.</p>
 
 		<?= form_open('daftar', array('novalidate' => 'novalidate')) ?>
 			<div class="mb-3">
@@ -83,6 +83,8 @@ document.querySelectorAll('.pw-toggle').forEach(function (btn) {
 		input.focus();
 	});
 });
+// Setelah keluar/masuk, animasi pembuka (loader) diputar lagi di halaman pertama
+try { sessionStorage.removeItem('rj-loaded'); } catch (e) {}
 </script>
 </body>
 </html>

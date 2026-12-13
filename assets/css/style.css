@@ -439,6 +439,7 @@ address.footer-links { font-size: .9rem; color: rgba(255,255,255,.7); line-heigh
 .login-sub { font-size: .85rem; color: var(--rj-muted); text-align: center; margin-bottom: 1.4rem; }
 /* kepanjangan RINJANI dan tulisan bawah tetap satu baris; ukuran huruf mengecil mengikuti lebar layar HP */
 .login-sub.satu-baris { white-space: nowrap; font-size: min(.85rem, calc((100vw - 76px) / 26.6)); }
+.login-sub.satu-baris-daftar { white-space: nowrap; font-size: min(.8rem, calc((100vw - 76px) / 29.2)); }
 @media (max-width: 480px) { .login-card { padding: 1.8rem 1.2rem; } }
 .login-demo {
 	margin-top: 1.4rem; padding: .8rem 1rem; border-radius: 12px;

@@ -72,6 +72,8 @@ document.querySelectorAll('.pw-toggle').forEach(function (btn) {
 		input.focus();
 	});
 });
+// Setelah keluar/masuk, animasi pembuka (loader) diputar lagi di halaman pertama
+try { sessionStorage.removeItem('rj-loaded'); } catch (e) {}
 </script>
 </body>
 </html>
