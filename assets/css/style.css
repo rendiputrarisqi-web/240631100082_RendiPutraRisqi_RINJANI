@@ -448,8 +448,9 @@ address.footer-links { font-size: .9rem; color: rgba(255,255,255,.7); line-heigh
 .login-foot { color: rgba(255, 255, 255, .8); font-size: min(.85rem, calc((100vw - 36px) / 27.9)); white-space: nowrap; margin: 1.2rem 0 0; text-align: center; }
 
 /* Info pengguna di navbar */
-.user-chip { font-size: .85rem; font-weight: 600; color: var(--rj-ink); white-space: nowrap; max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
-.role-badge { font-size: .7rem; font-weight: 600; padding: .15rem .5rem; border-radius: 999px; margin-left: .2rem; }
+.user-chip { display: inline-flex; align-items: center; gap: .4rem; font-size: .85rem; font-weight: 600; color: var(--rj-ink); white-space: nowrap; max-width: 260px; }
+.user-chip .user-nama { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.role-badge { display: inline-flex; align-items: center; flex-shrink: 0; font-size: .7rem; font-weight: 600; line-height: 1; padding: .32rem .62rem; border-radius: 999px; }
 .role-admin { background: var(--rj-green); color: #fff; }
 .role-mahasiswa { background: var(--rj-green-soft); color: var(--rj-green-dark); }
 @media (max-width: 991.98px) { .nav-user { flex-wrap: wrap; margin-top: .4rem; } .nav-user .btn { width: auto !important; margin-top: 0 !important; } }

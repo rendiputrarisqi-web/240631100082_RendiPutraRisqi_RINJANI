@@ -67,7 +67,7 @@
 						<a href="<?= site_url('inventaris/tambah') ?>" class="btn btn-rj btn-sm rounded-pill px-3">Tambah Barang</a>
 					<?php endif; ?>
 					<span class="user-chip" title="<?= html_escape($user->nama) ?>">
-						<?= html_escape($user->nama) ?> <span class="role-badge role-<?= html_escape($user->role) ?>"><?= ucfirst(html_escape($user->role)) ?></span>
+						<span class="user-nama"><?= html_escape($user->nama) ?></span> <span class="role-badge role-<?= html_escape($user->role) ?>"><?= ucfirst(html_escape($user->role)) ?></span>
 					</span>
 					<a href="<?= site_url('logout') ?>" class="btn btn-outline-secondary btn-sm rounded-pill px-3">Keluar</a>
 				</div>
